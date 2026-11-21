@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8" />
+    <title>Hauptversammlung AMAG Soft AG</title>
+</head>
+<body>
+    <header>
+        <h1>AMAG Soft AG · Hauptversammlung 2026 · Einlass</h1>
+        <p>Köln, Messehalle 3</p>
+    </header>
+    <main>
+        <section>
+            <h2>Präsenz</h2>
+            <p id="praesenz"> Anwesend: ...</p>
+        </section>
+        <div>
+            <label for="suche">Suche</label>
+            <input type="search" id="suche" placeholder="Name oder Aktionärsnr.">
+            <label for="stadt-filter">Stadt</label>
+            <select id="stadt-filter">
+                <option value="">Alle Städte</option>
+            </select>
+        </div>
+        <p id="treffer-zaehler">20 von 20 Aktionären</p>
+        <table>
+        <thead>
+            <tr>
+                <th>Nr.</th>
+                <th>Name</th>
+                <th>Typ</th>
+                <th>Wohnort</th>
+                <th>Aktien</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+            <tbody id="body-aktionaere-tabelle">
+            </tbody>
+        </table>
+    </main>
+    <footer>
+        <p>© AMAG Soft AG · Datenquelle: data/shareholders.json</p>
+    </footer>
+</body>
+</html>
