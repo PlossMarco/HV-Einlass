@@ -1,0 +1,37 @@
+﻿:root {
+    --farbe-hintergrund: white;
+    --farbe-rahmen:#808080;
+    --farbe-anwesend: #b2ffc9;
+    --abstand: 1rem;
+    --abstand-text: 0.3rem;
+    --farbe-kopf: #ffe9c6;
+}
+
+
+
+body {
+    background: var(--farbe-hintergrund);
+    padding:var(--abstand);
+}
+
+header {
+    background: var(--farbe-kopf);
+}
+
+th, td {
+    border: 1px solid var(--farbe-rahmen);
+    padding: var(--abstand-text);
+    background: var(--farbe-hintergrund);
+}
+
+th {
+    background: var(--farbe-kopf);
+}
+
+table {
+    border-collapse: collapse;
+}
+
+.zahl{
+    text-align: right;
+}

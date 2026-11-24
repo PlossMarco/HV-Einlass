@@ -3,6 +3,8 @@
 <head>
     <meta charset="utf-8" />
     <title>Hauptversammlung AMAG Soft AG</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
 </head>
 <body>
     <header>
@@ -14,6 +16,7 @@
             <h2>Präsenz</h2>
             <p id="praesenz"> Anwesend: ...</p>
         </section>
+        <p id="fehler"></p>
         <div>
             <label for="suche">Suche</label>
             <input type="search" id="suche" placeholder="Name oder Aktionärsnr.">
@@ -24,16 +27,16 @@
         </div>
         <p id="treffer-zaehler">20 von 20 Aktionären</p>
         <table>
-        <thead>
-            <tr>
-                <th>Nr.</th>
-                <th>Name</th>
-                <th>Typ</th>
-                <th>Wohnort</th>
-                <th>Aktien</th>
-                <th>Status</th>
-            </tr>
-        </thead>
+            <thead>
+                <tr>
+                    <th>Nr.</th>
+                    <th>Name</th>
+                    <th>Typ</th>
+                    <th>Wohnort</th>
+                    <th>Aktien</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
             <tbody id="body-aktionaere-tabelle">
             </tbody>
         </table>
