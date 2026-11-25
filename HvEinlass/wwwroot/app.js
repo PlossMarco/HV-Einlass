@@ -1,4 +1,5 @@
 ﻿let aktionaere = [];
+let checkins = JSON.parse(localStorage.getItem("hv-checkins")) || [];
 
 async function laedtRegister() {
     const antwort = await fetch("data/shareholders.json")
@@ -37,6 +38,20 @@ function render(liste) {
         tr.append(erstelleZelle(aktionaer.type));
         tr.append(erstelleZelle(wohnort));
         tr.append(erstelleZelle(aktionaer.shares.toLocaleString("de-DE"), "zahl"));
+
+        if (checkins.includes(aktionaer.id)) {
+            tr.classList.add("anwesend")
+            tr.append(erstelleZelle("✓ anwesend"))
+        }
+        else {
+            const td = document.createElement("td");
+            const button = document.createElement("button");
+            button.textContent = "Einchecken";
+            button.dataset.id = aktionaer.id;
+            td.append(button);
+            tr.append(td);
+        }
+
         bodyAktionaereTabelle.append(tr);
     }
 
@@ -48,6 +63,17 @@ function render(liste) {
     else {
         zaehler.textContent = `${liste.length} von ${aktionaere.length} Aktionären`;
     }
+
+    renderPraesenz();
+}
+
+function renderPraesenz() {
+    const anwesende = aktionaere.filter(a => checkins.includes(a.id));
+    const stimmenAnwesend = anwesende.reduce((zwischensumme, aktionaer) => zwischensumme + aktionaer.shares, 0);
+    const stimmenGesamt = aktionaere.reduce((zwischensumme, aktionaer) => zwischensumme + aktionaer.shares, 0);
+    const prozent = (stimmenAnwesend / (stimmenGesamt / 100));
+    const praesenz = document.getElementById("praesenz");
+    praesenz.textContent = `Anwesend: ${anwesende.length} von ${aktionaere.length} Aktionären · ${stimmenAnwesend.toLocaleString("de-DE")} von ${stimmenGesamt.toLocaleString("de-DE") } Stimmen (${prozent.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %)`
 }
 
 function fuelleStadtFilter() {
@@ -90,6 +116,19 @@ function filtern() {
 
 stadtFilter.addEventListener("change", () => {
     filtern();
+})
+
+const tbody = document.getElementById("body-aktionaere-tabelle");
+tbody.addEventListener("click", (event) => {
+    if (event.target.dataset.id === undefined) {
+        return;
+    }
+
+    else {
+        checkins.push(Number(event.target.dataset.id));
+        localStorage.setItem("hv-checkins", JSON.stringify(checkins));
+        filtern();
+    }
 })
 
 laedtRegister();

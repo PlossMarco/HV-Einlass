@@ -32,6 +32,10 @@ table {
     border-collapse: collapse;
 }
 
-.zahl{
+.zahl {
     text-align: right;
+}
+
+.anwesend td {
+    background: var(--farbe-anwesend);
 }
