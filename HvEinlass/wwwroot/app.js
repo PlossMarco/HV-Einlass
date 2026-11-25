@@ -39,6 +39,15 @@ function render(liste) {
         tr.append(erstelleZelle(aktionaer.shares.toLocaleString("de-DE"), "zahl"));
         bodyAktionaereTabelle.append(tr);
     }
+
+    const zaehler = document.getElementById("treffer-zaehler")
+
+    if (liste.length === 0) {
+        zaehler.textContent = "Kein Aktionär gefunden.";
+    }
+    else {
+        zaehler.textContent = `${liste.length} von ${aktionaere.length} Aktionären`;
+    }
 }
 
 function fuelleStadtFilter() {
@@ -64,18 +73,23 @@ function fuelleStadtFilter() {
 const suchFeld = document.getElementById("suche")
 
 suchFeld.addEventListener("input", () => {
-    const begriff = suchFeld.value.toLowerCase();
-    const treffer = aktionaere.filter(a => a.name.toLowerCase().includes(begriff) || String(a.id) === begriff
-    );
-    render(treffer);
+    filtern();
 });
 
 const stadtFilter = document.getElementById("stadt-filter")
 
-stadtFilter.addEventListener("change", () => {
+function filtern() {
+    const begriff = suchFeld.value.toLowerCase();
     const gewaehlteStadt = stadtFilter.value;
-    const treffer = aktionaere.filter(a => a.address.some(an => an.city === gewaehlteStadt));
+
+    const treffer = aktionaere.filter(a =>
+        (a.name.toLowerCase().includes(begriff) || String(a.id) === begriff) && (gewaehlteStadt === "" || a.address.some(an => an.city === gewaehlteStadt))
+    );
     render(treffer);
+}
+
+stadtFilter.addEventListener("change", () => {
+    filtern();
 })
 
 laedtRegister();
