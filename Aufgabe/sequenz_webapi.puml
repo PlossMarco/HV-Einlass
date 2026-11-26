@@ -1,0 +1,40 @@
+@startuml
+title HV-Einlass – Filtern nach Stadt und Abruf eines Aktionärs über die Web-API
+autonumber
+
+actor "Einlass-\nMitarbeiter" as MA
+participant "Browser\n(app.js)" as App
+participant "Web-API\n(ASP.NET Core)" as API
+
+== Filtern nach Stadt ==
+
+MA -> App : Stadt „Köln“ auswählen (change)
+activate App
+App -> API : GET /api/shareholders?city=K%C3%B6ln
+activate API
+API -> API : Aktionäre mit Anschrift\nin Köln filtern (Where / Any)
+API --> App : 200 OK + JSON (7 Aktionäre)
+deactivate API
+App -> App : render(treffer)
+App --> MA : 7 Aktionäre in der Tabelle
+deactivate App
+
+== Aktionär über die Nummer abrufen ==
+
+MA -> App : Aktionär Nr. 99 abrufen
+activate App
+App -> API : GET /api/shareholders/99
+activate API
+API -> API : Aktionär mit Id 99 suchen\n(FirstOrDefault)
+alt Aktionär gefunden
+    API --> App : 200 OK + JSON (1 Aktionär)
+    App -> App : render([aktionaer])
+    App --> MA : Aktionär in der Tabelle
+else Aktionär nicht gefunden
+    API --> App : 404 Not Found
+    App -> App : response.ok ist false
+    App --> MA : Meldung „Aktionär nicht gefunden\n(Status 404)“ in #fehler
+end
+deactivate API
+deactivate App
+@enduml
