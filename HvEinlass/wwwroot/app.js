@@ -2,15 +2,20 @@
 let checkins = JSON.parse(localStorage.getItem("hv-checkins")) || [];
 
 async function laedtRegister() {
-    const antwort = await fetch("data/shareholders.json")
-    if (!antwort.ok) {
-        document.getElementById("fehler").textContent = `Aktienregister konnte nicht geladen werden (Status ${antwort.status})`
-        return
+    try {
+        const antwort = await fetch("api/shareholders")
+        if (!antwort.ok) {
+            document.getElementById("fehler").textContent = `Aktienregister konnte nicht geladen werden (Status ${antwort.status})`
+            return
+        }
+        aktionaere = await antwort.json()
+        console.log(aktionaere)
+        render(aktionaere);
+        fuelleStadtFilter();
     }
-    aktionaere = await antwort.json()
-    console.log(aktionaere)
-    render(aktionaere);
-    fuelleStadtFilter();
+    catch (fehler) {
+        document.getElementById("fehler").textContent = "Server nicht erreichbar."
+    }
 }
 
 function erstelleZelle(inhalt, klasse) {
@@ -73,7 +78,7 @@ function renderPraesenz() {
     const stimmenGesamt = aktionaere.reduce((zwischensumme, aktionaer) => zwischensumme + aktionaer.shares, 0);
     const prozent = (stimmenAnwesend / (stimmenGesamt / 100));
     const praesenz = document.getElementById("praesenz");
-    praesenz.textContent = `Anwesend: ${anwesende.length} von ${aktionaere.length} Aktionären · ${stimmenAnwesend.toLocaleString("de-DE")} von ${stimmenGesamt.toLocaleString("de-DE") } Stimmen (${prozent.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %)`
+    praesenz.textContent = `Anwesend: ${anwesende.length} von ${aktionaere.length} Aktionären · ${stimmenAnwesend.toLocaleString("de-DE")} von ${stimmenGesamt.toLocaleString("de-DE")} Stimmen (${prozent.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %)`
 }
 
 function fuelleStadtFilter() {
@@ -104,13 +109,28 @@ suchFeld.addEventListener("input", () => {
 
 const stadtFilter = document.getElementById("stadt-filter")
 
-function filtern() {
+async function filtern() {
     const begriff = suchFeld.value.toLowerCase();
     const gewaehlteStadt = stadtFilter.value;
+    document.getElementById("fehler").textContent = "";
 
-    const treffer = aktionaere.filter(a =>
-        (a.name.toLowerCase().includes(begriff) || String(a.id) === begriff) && (gewaehlteStadt === "" || a.address.some(an => an.city === gewaehlteStadt))
-    );
+    let stadtTreffer = aktionaere;
+    if (gewaehlteStadt !== "") {
+        try {
+            const params = new URLSearchParams({ city: gewaehlteStadt });
+            const antwort = await fetch(`api/shareholders?${params}`);
+            if (!antwort.ok) {
+                document.getElementById("fehler").textContent = `Filtern fehlgeschlagen (Status ${antwort.status})`;
+                return;
+            }
+            stadtTreffer = await antwort.json();
+        } catch (fehler) {
+            document.getElementById("fehler").textContent = "Server nicht erreichbar.";
+            return;
+        }
+    }
+
+    const treffer = stadtTreffer.filter(a => a.name.toLowerCase().includes(begriff) || String(a.id) === begriff);
     render(treffer);
 }
 
