@@ -1,4 +1,7 @@
-﻿:root {
+﻿/* HV-Einlass – Gestaltung */
+
+/* Farben und Abstände zentral als Custom Properties */
+:root {
     --farbe-hintergrund: white;
     --farbe-rahmen:#808080;
     --farbe-anwesend: #b2ffc9;
@@ -7,35 +10,40 @@
     --farbe-kopf: #ffe9c6;
 }
 
-
-
 body {
     background: var(--farbe-hintergrund);
     padding:var(--abstand);
 }
 
+/* Kopfzeile */
 header {
     background: var(--farbe-kopf);
 }
 
+/* Tabellenzellen mit Rahmen und Innenabstand */
 th, td {
     border: 1px solid var(--farbe-rahmen);
     padding: var(--abstand-text);
     background: var(--farbe-hintergrund);
 }
 
+/* Spaltenköpfe in der Kopffarbe */
 th {
     background: var(--farbe-kopf);
 }
 
+/* Rahmen zusammenfassen statt doppelter Linien */
 table {
     border-collapse: collapse;
 }
 
+/* Zahlen rechtsbündig (Nr., Aktien) */
 .zahl {
     text-align: right;
 }
 
+/* Zeilen eingecheckter Aktionäre hervorheben.
+   Die td färben, weil ihr eigener Hintergrund die tr verdeckt. */
 .anwesend td {
     background: var(--farbe-anwesend);
 }

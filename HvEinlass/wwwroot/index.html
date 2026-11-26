@@ -1,31 +1,40 @@
 ﻿<!DOCTYPE html>
+<!-- HV-Einlass – Einlass-Seite der Hauptversammlung der AMAG Soft AG -->
 <html lang="de">
 <head>
     <meta charset="utf-8" />
     <title>Hauptversammlung AMAG Soft AG</title>
     <link rel="stylesheet" href="style.css">
+    <!-- defer: Skript erst ausführen, wenn das HTML aufgebaut ist -->
     <script src="app.js" defer></script>
 </head>
 <body>
+    <!-- Kopfzeile -->
     <header>
         <h1>AMAG Soft AG · Hauptversammlung 2026 · Einlass</h1>
         <p>Köln, Messehalle 3</p>
     </header>
     <main>
+        <!-- Präsenzbereich, wird von renderPraesenz() gefüllt -->
         <section>
             <h2>Präsenz</h2>
             <p id="praesenz"> Anwesend: ...</p>
         </section>
+        <!-- Fehlermeldungen (Laden, Filtern, Server nicht erreichbar) -->
         <p id="fehler"></p>
+        <!-- Filterleiste: Suche und Stadtfilter -->
         <div>
             <label for="suche">Suche</label>
             <input type="search" id="suche" placeholder="Name oder Aktionärsnr.">
             <label for="stadt-filter">Stadt</label>
+            <!-- weitere Städte ergänzt fuelleStadtFilter() -->
             <select id="stadt-filter">
                 <option value="">Alle Städte</option>
             </select>
         </div>
+        <!-- Trefferzähler, wird von render() aktualisiert -->
         <p id="treffer-zaehler">20 von 20 Aktionären</p>
+        <!-- Aktionärstabelle -->
         <table>
             <thead>
                 <tr>
@@ -37,10 +46,12 @@
                     <th>Status</th>
                 </tr>
             </thead>
+            <!-- Zeilen erzeugt render(), Klicks fängt ein Listener am tbody ab -->
             <tbody id="body-aktionaere-tabelle">
             </tbody>
         </table>
     </main>
+    <!-- Fußzeile -->
     <footer>
         <p>© AMAG Soft AG · Datenquelle: Web-API /api/shareholders</p>
     </footer>
